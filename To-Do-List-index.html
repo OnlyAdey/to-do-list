@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+</head>
+<body >
+    <div class="todo-app">
+    <h2>My Tasks</h2>
+    <div class="input-group">
+        <input type="text" id="todo-input" placeholder="What needs to be done?">
+        <button id="add-btn">Add Task</button>
+    </div>
+    <ul id="todo-list">
+        </ul>
+</div> 
+<footer>
+    <div class="my-footer"><p>© 2026 Ade. All rights reserved</p></div>
+</footer>
+<style>
+    body { font-family: 'Times New Roman', Times, serif; background: #052b3d; display: flex; justify-content: center; padding-top: 40px; height: 100vh; margin: 0; flex-direction: column;}
+
+    .todo-app { background: rgb(132, 28, 153); padding: 2rem; margin-left: 480px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 350px; background: linear-gradient(to right, #8e44ad, #3498db); }
+    .todo-app:hover{transform: scale(1.05); transition: all 0.3s ease-in-out; transform-box: border-box; border-color: #b022ec;}
+    .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+    
+    input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+    
+    
+    #add-btn { background: #2563eb; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;  }
+footer{ display:flex; font-size: 14px; margin-top: auto; padding: 20px ; padding-left: 0px; height: 13px; color: rgb(87, 52, 52); }
+    li { 
+        list-style: none; 
+        display: flex; 
+        justify-content: space-between; 
+        padding: 10px; 
+        border-bottom: 1px solid #eee; 
+    }
+
+    .completed { text-decoration: line-through; color: #888; }
+    
+    .delete-btn { color: red; cursor: pointer; border: none; background: none; }
+</style>
+</body>
+<script>
+    const input = document.getElementById('todo-input');
+    const addBtn = document.getElementById('add-btn');
+    const list = document.getElementById('todo-list');
+    window.onload = () => {
+        const savedTasks = JSON.parse(localStorage.getItem('myTasks')) || [];
+        savedTasks.forEach(taskText => {
+            createTaskElement(taskText);
+        });
+    };
+
+  
+    function saveToStorage() {
+        const tasks = [];
+       
+        document.querySelectorAll('.task-text').forEach(span => {
+            tasks.push(span.innerText);
+        });
+        
+        localStorage.setItem('myTasks', JSON.stringify(tasks));
+    }
+
+    
+    function createTaskElement(taskText) {
+        const li = document.createElement('li');
+        li.innerHTML = `
+            <span class="task-text" class="cursor-pointer">${taskText}</span>
+            <button class="delete-btn text-red-500 ml-4">Delete</button>
+        `;
+
+       
+        li.querySelector('.task-text').addEventListener('click', function() {
+            this.classList.toggle('line-through');
+            this.classList.toggle('text-gray-400');
+        });
+
+        
+        li.querySelector('.delete-btn').addEventListener('click', function() {
+            li.remove();
+            saveToStorage(); 
+        });
+
+        list.appendChild(li);
+    }
+
+    addBtn.addEventListener('click', () => {
+        const taskText = input.value;
+        if (taskText === "") return;
+
+        createTaskElement(taskText);
+        saveToStorage(); 
+        input.value = "";
+    });
+</script>
+
